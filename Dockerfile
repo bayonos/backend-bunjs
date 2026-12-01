@@ -1,12 +1,14 @@
-FROM oven/bun:1.4.5-alpine
+
+FROM oven/bun:1
 
 WORKDIR /app
 
-COPY package.json tsconfig.json ./
-COPY src ./src
+COPY package.json bun.lock* ./
 
-ENV HOST=0.0.0.0
-ENV PORT=8080
+RUN bun install --frozen-lockfile
+
+COPY . .
+
 EXPOSE 8080
 
-CMD ["bun", "run", "src/main.ts"]
+CMD ["bun", "run", "start"]
